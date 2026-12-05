@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WiseNET Table 1 prints 87,495 frames for set 1. The archive logs sum to 8,749. Sentri keeps the indoor room memory and shows the contradiction.">
+  <title>Sentri Scene Memory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#finding">Sentri</a>
+    <p>Indoor scene memory</p>
+    <a class="live" href="https://sentri-scene-memory.harrymalhi.chatgpt.site/">Earlier mirror</a>
+  </header>
+
+  <main>
+    <section class="hero" id="finding">
+      <p class="eyebrow">WiseNET · I3M building, Dijon · measured from the archive</p>
+      <div class="compare">
+        <div>
+          <p class="figure">{{paper_set1}}</p>
+          <p>printed for set 1 in Table 1</p>
+        </div>
+        <div>
+          <p class="figure accent">{{logged_set1}}</p>
+          <p>counted in the YOLOv3, SSD and HOG logs</p>
+        </div>
+      </div>
+      <p class="lede">The paper’s own total of {{paper_total}} is the column sum only if set 1 is {{logged_set1}}, not {{paper_set1}}. Adding the printed cells gives {{printed_sum}}. Three files decoded for this demo match the logs: {{decoded}}.</p>
+      <p class="support">{{detector_sentence}}</p>
+      <ul class="facts">
+        <li><strong>{{people}} people</strong> in the manual tracks. The paper agrees. The README inside the zip says {{readme_people}}.</li>
+        <li><strong>11 of 11 recordings</strong> are stamped {{clock}}. The clocks cannot order the sets.</li>
+        <li><strong>1 person, {{overlap}} seconds.</strong> Set 2 puts person 1 in space 1 and space 2 at once. {{tracklets}} tracklets, {{transitions}} room changes, and that is the only overlap.</li>
+      </ul>
+      <p class="source">Marroquin, Dubois and Nicolle, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6838453/">Data in Brief</a> (2019), Table 1. Archive <a href="https://doi.org/10.4121/uuid:c1fb5962-e939-4c51-bfd5-eac6f2935d44">10.4121/uuid:c1fb5962-e939-4c51-bfd5-eac6f2935d44</a>. Tracks, logs and the three excerpts are <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The 4TU page is tagged CC0; the licence file in the zip is not, and this page follows the zip.</p>
+    </section>
+
+    <section class="memory" id="memory" aria-labelledby="memory-title">
+      <div class="section-head">
+        <h2 id="memory-title">Ask the memory</h2>
+        <p>Each recording is kept apart. A person is in a room from the start of a manual tracklet until its end. When two tracklets overlap, both rooms stay on screen.</p>
+      </div>
+      <div class="setbar" id="sets" role="tablist" aria-label="Recording"></div>
+      <p id="note" class="note"></p>
+      <div id="stage"></div>
+      <div class="transport">
+        <label class="scrub">Time
+          <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-valuemin="0">
+          <span id="clock">0:00.0</span>
+        </label>
+        <div class="toggles">
+          <label><input id="show-doors" type="checkbox" checked> Door regions</label>
+          <label><input id="show-boxes" type="checkbox" checked> Manual boxes</label>
+        </div>
+      </div>
+      <div id="legend" class="legend"></div>
+      <div id="chart"></div>
+      <div class="roster-wrap">
+        <h3>In the building at this time</h3>
+        <ul id="roster"></ul>
+      </div>
+    </section>
+
+    <section class="method">
+      <h2>What this is</h2>
+      <p>Scene memory here is the time index of the manual room tracks: which integer identity the annotators gave a person, which room they occupied, and when they crossed into the next one. It is not a face register, and it does not join one recording to another. The shared timestamp is why.</p>
+      <p>The detector figures are scores of the boxes already stored in the archive, matched to the manual boxes at an intersection-over-union of 0.5. Average precision uses the all-point interpolation from PASCAL VOC 2010 and the confidences in those files. No HOG, SSD or YOLOv3 model was run for this page. Sets 5–11 were not decoded: those frame counts are the logs alone. Set 9’s log is 250 frames under the table because <span class="mono">video9_1</span> is logged at 750 frames rather than 1,000.</p>
+      <p>The people in the recordings consented in writing, according to the paper. The integers are the dataset’s labels, not names.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Code is MIT. The WiseNET excerpts, tracks and scores are CC BY-NC-SA 4.0, © their creators, used with attribution. Modifications: three camera files were scaled to 960×540 and re-encoded as H.264. No audio was present to remove.</p>
+    <p><a href="https://doi.org/10.4121/uuid:c1fb5962-e939-4c51-bfd5-eac6f2935d44">Dataset</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6838453/">Paper</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licence</a></p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

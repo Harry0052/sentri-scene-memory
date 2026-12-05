@@ -1,8 +1,8 @@
-.PHONY: demo report test
+.PHONY: demo test build
 demo:
-	python -m http.server 8000 --bind 127.0.0.1 --directory demo
-report:
-	PYTHONPATH=src python scripts/build_report.py
+	npm run build
+	python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 test:
-	PYTHONPATH=src:scripts python -m unittest discover -s tests -v
-	node --check demo/app.mjs
+	npm test
+build:
+	npm run build
