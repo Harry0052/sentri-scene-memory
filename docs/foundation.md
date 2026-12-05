@@ -1,6 +1,9 @@
-# Foundation choices
+# Why these pieces
 
-- [FFmpeg](https://ffmpeg.org/) does actual local decoding and deterministic sample-rate conversion. The workflow requires no Python network dependencies or model downloads. A distro binary is external and not redistributed.
-- [OpenCV](https://opencv.org/LICENSE/) could replace the Python pixel pass for larger batches, but adds a native dependency for these 131 small frames. The selected Python implementation does only bounded color and connected-component computation; it is not a replacement for OpenCV.
-- [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) introduces model weights, broader detection scope and a larger build. Its class-based general detector is not needed for these preset two-zone clips. Embedding search, VLMs and 3D/XR were likewise not used: the evidence is a video offset, not a generated description or a reconstruction.
-- The static browser reviewer uses native video and SVG, with a JSDoc event contract in executable JavaScript. No npm packages, online tracking or camera API.
+The memory is the manual room tracks in the WiseNET archive. They already say which labelled person was in which room. Scoring a new detector would not make that memory more true, and this project does not download model weights.
+
+The published HOG, SSD and YOLOv3 boxes are kept as a measured comparison against the manual boxes, at the threshold the archive already applied. OpenCV, Ultralytics and Darknet are not dependencies.
+
+FFmpeg is an external tool used once to scale three MPEG-4 excerpts to H.264. It is not bundled. The browser uses a native `<video>` element and an SVG overlay. There is no camera API, upload, account or third-party script.
+
+MOTChallenge and UA-DETRAC were rejected because their terms do not allow the clips to be redistributed with the demo.
